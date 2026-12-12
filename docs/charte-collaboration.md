@@ -20,3 +20,32 @@ Cette charte définit les bonnes pratiques de travail collaboratif appliquées d
   - `chore:` pour la maintenance ou la configuration
 - Exemple : `docs: ajouter la convention de nommage des branches et les regles de commits`.
 - Toujours vérifier `git status` et `git diff --cached` avant de commiter, et ne jamais inclure de secrets ou de fichiers temporaires.
+
+
+## 3. Critères de revue
+
+Avant toute fusion dans `main`, la branche fait l'objet d'une revue (Pull Request sur GitHub ou relecture via `git diff main..feature/...`) vérifiant :
+
+- La lisibilité et la clarté des fichiers ajoutés ou modifiés.
+- Le respect de la convention de nommage des branches et des messages de commits.
+- L'atomicité des commits (pas de changements hors sujet mélangés).
+- L'absence totale de secrets, mots de passe, tokens ou fichiers inutiles.
+
+## 4. Traitement des conflits
+
+En cas de divergence ou de conflit lors d'une mise à jour ou d'une fusion :
+
+1. Récupérer les dernières modifications de la branche principale (`git fetch origin` puis `git pull --rebase origin main` ou `git merge main`).
+2. Identifier les fichiers en conflit avec `git status`.
+3. Ouvrir chaque fichier concerné, résoudre manuellement les marqueurs (`<<<<<<<`, `=======`, `>>>>>>>`) en conservant la version cohérente.
+4. Valider la résolution avec `git add <fichier>` puis finaliser (`git rebase --continue` ou `git commit`), vérifier le résultat et pousser.
+
+## 5. Definition of Done (DoD)
+
+Une tâche est considérée comme terminée lorsque :
+
+- Tous les livrables attendus sont rédigés, complets et relus.
+- Les changements sont découpés en commits atomiques avec des messages explicites.
+- La branche de fonctionnalité a été publiée sur le dépôt distant (`origin`).
+- Une revue a été effectuée et la fusion dans `main` est réalisée sans conflit.
+- Un clone de vérification confirme que les fichiers et l'historique sont bien présents et exploitables.
